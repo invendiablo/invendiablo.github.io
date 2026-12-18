@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>시세표 시즌16</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px;
+      line-height: 1.3;
+      font-size: 18px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff4444;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .box {
+      background: #1b1b1b;
+      border: 1px solid #444;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .title {
+      color: #ffd700;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .line {
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      color: #4da6ff;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .note {
+      color: #bbb;
+      font-size: 15px;
+    }
+
+    .floating-links {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kakao-consult-button,
+    .itembus-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 20px;
+      border-radius: 28px;
+      background: #fee500;
+      color: #191919;
+      font-size: 17px;
+      font-weight: bold;
+      line-height: 1.3;
+      white-space: nowrap;
+      word-break: normal;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .kakao-consult-button:hover {
+      background: #f5dc00;
+    }
+
+    .itembus-button {
+      background: #4da6ff;
+      color: #111;
+    }
+
+    .itembus-button:hover {
+      background: #80bfff;
+    }
+
+    .kakao-consult-button:focus-visible,
+    .itembus-button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>▼▼▼▼▼ 시세표 시즌16 ▼▼▼▼▼</h1>
+
+<div class="box center">
+  <div>
+    <a href="https://open.kakao.com/o/sOgqwH0i">
+      https://open.kakao.com/o/sOgqwH0i
+    </a>
+  </div>
+  <div>1:1 채팅방 문의주시면 바로 도움드리겠습니다</div>
+</div>
+
+<div id="price-list"></div>
+
+<div class="box center">
+  <div class="title">디오이 채팅방</div>
+  <div>
+    <a href="https://open.kakao.com/o/gtu45m1g">
+      https://open.kakao.com/o/gtu45m1g
+    </a>
+  </div>
+</div>
+
+<div class="box center">
+  <div class="title">아이템 거래 사이트</div>
+  <div>
+    <a href="https://itembus.com/">
+      https://itembus.com/
+    </a>
+  </div>
+</div>
+
+<script>
+const priceText = `
+
+---------------------------------------
+
+▶원하시는 템 부적말씀해주세요 재고확인해드립니다
+---------------------------------------
+▶금화
+1000억 = 3,000원
+2000억 = 6,000원
+5000억 = 15,000원
+9000억 = 27,000원
+---------------------------------------
+▶룬워드
+1셋 = 12,000원
+3셋 = 34,000원
+5셋 = 50,000원
+10셋 = 90,000원
+---------------------------------------
+▶일반 소굴열쇠
+1000개 = 2,000원
+2000개 = 3,500원
+3000개 = 5,000원
+---------------------------------------
+▶상급 소굴열쇠
+1000개 = 2,000원
+2000개 = 4,000원
+3000개 = 6,000원
+5000개 = 10,000원
+---------------------------------------
+▶고급 소굴열쇠
+1000개 = 2,000원
+2000개 = 4,000원
+3000개 = 6,000원
+5000개 = 10,000원
+---------------------------------------
+▶온전한 호라드림 보석
+5개 = 5,000원
+10개 = 10,000원
+20개 = 20,000원
+---------------------------------------
+▶선지자 십자가 (메피스토비축고)
+10개 = 1,500원
+30개 = 4,500원
+50개 = 7,500원
+100개 = 15,000원
+200개 = 30,000원
+300개 = 45,000원
+---------------------------------------
+▶쿨레 조율된 분광경
+500개 = 3,500원
+1000개 = 7,000원
+2000개 = 14,000원
+---------------------------------------
+▶엔트로피/공격적인/숙련자/다채로운 등등
+500개 = 2,500원
+1000개 = 5,000원
+2000개 = 10,000원
+---------------------------------------
+▶잊힌영혼
+1000개 = 3,000원
+3000개 = 5,000원
+5000개 = 7,000원
+10000개 = 12,000원
+---------------------------------------
+▶메피스토 고행10단(키 포함)
+메피스토5회 = 8,000원
+메피스토10회 = 14,000원
+메피스토30회 = 35,000원
+---------------------------------------
+▶바알런 버스
+바알런1시간 = 14,000원
+바알런2시간 = 25,000원
+---------------------------------------
+1-70레벨+고행12 = 5,000원
+나락100단 1시간 = 8,000원
+---------------------------------------
+
+`;
+
+const container = document.getElementById("price-list");
+
+const sections = priceText
+  .split(/\n\s*-{5,}\s*\n/)
+  .map(section => section.trim())
+  .filter(section => section.length > 0);
+   
+sections.forEach(section => {
+  const lines = section
+    .split("\n")
+    .map(line => line.trim())
+    .filter(line => line.length > 0);
+
+  if (lines.length === 0) return;
+
+  const box = document.createElement("div");
+  box.className = "box";
+
+  lines.forEach((line, index) => {
+    const div = document.createElement("div");
+
+    if (index === 0) {
+      div.className = "title";
+      div.textContent = line;
+    } else if (line.startsWith("(") && line.endsWith(")")) {
+      div.className = "line note";
+      div.textContent = line;
+    } else {
+      div.className = "line";
+      div.textContent = line;
+    }
+
+    box.appendChild(div);
+  });
+
+  container.appendChild(box);
+});
+</script>
+
+<div class="floating-links">
+<a class="itembus-button"
+   href="https://itembus.com/"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="아이템버스 새 창으로 열기">
+  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+    <path d="M3 3h2l3 12h10l3-9H6"/>
+    <circle cx="9" cy="20" r="1"/>
+    <circle cx="18" cy="20" r="1"/>
+  </svg>
+  <span>아이템버스</span>
+</a>
+<a class="kakao-consult-button"
+   href="https://open.kakao.com/o/sOgqwH0i"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="카톡 상담하기 — 1:1 채팅방 새 창으로 열기">
+  <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M12 3C6.5 3 2 6.4 2 10.6c0 2.7 1.8 5.1 4.5 6.4l-1 4 4.5-2.9c.7.1 1.3.2 2 .2 5.5 0 10-3.4 10-7.7S17.5 3 12 3Z"/>
+  </svg>
+  <span>카톡 상담하기</span>
+</a>
+</div>
+
+</body>
+</html>
